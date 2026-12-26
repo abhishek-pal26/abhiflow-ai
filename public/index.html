@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AbhiFlow AI — Zero-Login Office &amp; General AI Workspace</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR: Zero-Login Local History -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">AF</div>
+        <div>
+          <div class="brand-title">AbhiFlow AI</div>
+          <div class="brand-sub">v1.2 &middot; Zero-Login &middot; Local Only</div>
+        </div>
+      </div>
+
+      <button id="newChatBtn" class="btn-primary full-width" type="button">
+        + New Chat
+      </button>
+
+      <div class="sidebar-label">Recent Local Chats</div>
+      <div id="historyList" class="history-list" aria-label="Chat history"></div>
+
+      <div class="sidebar-footer">
+        <button id="clearHistoryBtn" class="btn-ghost danger full-width" type="button">
+          Clear Local History
+        </button>
+        <div class="privacy-note">
+          No sign-in required. Chats stay in this browser's localStorage only.
+        </div>
+        <div class="creator-pill">
+          <span class="creator-spark">&#9889;</span>
+          <span class="creator-label">Cooked &amp; Shipped by</span>
+          <a
+            href="https://abhishek-portfolio-v3.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="creator-link"
+          >Abhishek Pal <span class="creator-arrow">&#8599;</span></a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-area">
+      <!-- TOP HEADER BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggleBtn" class="btn-icon mobile-only" type="button" aria-label="Toggle history">
+            &#9776;
+          </button>
+
+          <!-- Dual Working Mode Switcher (F-01) -->
+          <div class="segmented" role="group" aria-label="Working Mode">
+            <button id="modeOfficeBtn" class="seg-btn active" type="button" data-mode="office">
+              Office Ops <span class="temp-tag">0.2</span>
+            </button>
+            <button id="modeGeneralBtn" class="seg-btn" type="button" data-mode="general">
+              General <span class="temp-tag">0.6</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Language Switcher (F-03) -->
+          <div class="segmented compact" role="group" aria-label="Language">
+            <button class="lang-btn active" type="button" data-lang="hinglish">Hinglish</button>
+            <button class="lang-btn" type="button" data-lang="en">English</button>
+            <button class="lang-btn" type="button" data-lang="hi">&#2361;&#2367;&#2306;&#2342;&#2368;</button>
+          </div>
+
+          <button id="toggleArtifactBtn" class="btn-outline" type="button">
+            Artifacts
+          </button>
+          <button id="themeToggleBtn" class="btn-icon" type="button" title="Toggle Dark/Light Theme">
+            &#9680;
+          </button>
+        </div>
+      </header>
+
+      <!-- PII & SECURITY WARNING BANNER -->
+      <div class="security-banner" id="securityBanner">
+        <div class="banner-text">
+          <strong>Privacy Guard:</strong> Do not paste real PAN, Aadhaar, bank details, OTPs, or passwords.
+          <span id="piiAlertBadge" class="pii-badge hidden">Sensitive pattern detected!</span>
+        </div>
+        <div class="banner-actions">
+          <label class="toggle-inline">
+            <input type="checkbox" id="autoRedactToggle" checked />
+            <span>Auto-Redact PII</span>
+          </label>
+          <button id="redactNowBtn" class="btn-chip" type="button">Redact Now</button>
+        </div>
+      </div>
+
+      <!-- WORKSPACE BODY: CHAT + SIDE-BY-SIDE ARTIFACT DRAWER -->
+      <div class="workspace-split" id="workspaceSplit">
+        <main class="chat-pane">
+          <!-- Beginner Quick-Start Deck (F-03) -->
+          <section id="welcomeDeck" class="welcome-deck">
+            <div class="welcome-head">
+              <h1>Welcome to <span>AbhiFlow AI</span></h1>
+              <p id="modeSubtitle">
+                High-precision Office Ops mode (Tally Prime, GST notes, Excel/Sheets formulas &amp; drafts).
+              </p>
+            </div>
+            <div id="starterGrid" class="starter-grid"></div>
+          </section>
+
+          <!-- Chat Thread -->
+          <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+          <!-- Input Composer -->
+          <form id="chatForm" class="composer-wrap" autocomplete="off">
+            <div class="composer-box">
+              <textarea
+                id="promptInput"
+                rows="2"
+                maxlength="4000"
+                placeholder="Ask anything... e.g., 'Sheet1 ke column A se B match karne ka XLOOKUP formula do'"
+              ></textarea>
+              <div class="composer-footer">
+                <div class="composer-meta">
+                  <span id="charCount">0 / 4000</span>
+                  <span class="dot">&middot;</span>
+                  <span id="statusIndicator">Ready</span>
+                </div>
+                <button id="sendBtn" class="btn-primary" type="submit">Send &uarr;</button>
+              </div>
+            </div>
+            <div class="composer-credit">
+              <span>&#9889; Cooked &amp; Shipped by</span>
+              <a
+                href="https://abhishek-portfolio-v3.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="creator-link"
+              >Abhishek Pal &#8599;</a>
+            </div>
+          </form>
+        </main>
+
+        <!-- SIDE-BY-SIDE ARTIFACT & COPY PANEL (F-02) -->
+        <aside id="artifactPanel" class="artifact-panel hidden" aria-label="Artifact Preview">
+          <div class="artifact-header">
+            <div>
+              <div class="artifact-kicker">Artifact Preview</div>
+              <div id="artifactTitle" class="artifact-title">No artifact selected</div>
+            </div>
+            <button id="closeArtifactBtn" class="btn-icon" type="button" aria-label="Close panel">
+              &times;
+            </button>
+          </div>
+
+          <div id="artifactTabs" class="artifact-tabs"></div>
+
+          <div class="artifact-toolbar">
+            <button id="copyArtifactBtn" class="btn-chip primary" type="button">Copy</button>
+            <button id="exportTxtBtn" class="btn-chip" type="button">Export .TXT</button>
+            <button id="exportCsvBtn" class="btn-chip" type="button">Export .CSV</button>
+          </div>
+
+          <div id="artifactContent" class="artifact-content">
+            <div class="artifact-empty">
+              Formulas, Markdown tables, code blocks, and email drafts will automatically appear here for side-by-side preview and export.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

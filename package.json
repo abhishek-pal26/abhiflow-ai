@@ -1,0 +1,11 @@
+{
+  "name": "abhiflow-ai",
+  "version": "1.2.0",
+  "description": "AbhiFlow AI \u2014 Zero-login, high-security AI workspace for office operations and general tasks (Vercel & Local Ready).",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node local-server.js"
+  }
+}
